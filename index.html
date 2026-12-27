@@ -303,6 +303,7 @@ dialog::backdrop { background: #20231f55; }
     <div class="brand-title">Kolloquiumstrainer</div>
     <div class="actions" id="mainActions">
       <button id="openOverview">Lernübersicht</button>
+      <button id="openGuide">Anleitung</button>
       <button id="saveFile">Speichern</button>
       <button id="loadFile">Laden</button>
       <button id="openPlugin">Plugin</button>
@@ -395,6 +396,17 @@ dialog::backdrop { background: #20231f55; }
   <p class="small overview-count"></p>
   <div class="question-list"></div>
 </template>
+
+<dialog id="guideDialog" class="compact-dialog" aria-labelledby="guideTitle">
+  <div class="dialog-head"><h2 id="guideTitle">Fragen üben</h2><form method="dialog"><button class="ghost" aria-label="Schließen">×</button></form></div>
+  <ol>
+    <li>Öffne dein Kolloquiumstrainer-Plugin in ChatGPT oder Claude parallel. Falls es noch fehlt, findest du den Download unter „Plugin“.</li>
+    <li>Wähle die gewünschten Bereiche und klicke auf „Neue Runde“. Die Fragen werden zufällig gemischt.</li>
+    <li>Übertrage die angezeigte Frage in den Plugin-Chat, beantworte sie und lies das Feedback.</li>
+    <li>Ordne deine Antwort hier ein – „Passend beantwortet“, „Muss ich wiederholen“ oder „Komplett falsch“. Danach erscheint die nächste Frage.</li>
+  </ol>
+  <div class="dialog-actions"><form method="dialog"><button class="primary">Verstanden</button></form></div>
+</dialog>
 
 <dialog id="pluginDialog" class="compact-dialog" aria-labelledby="pluginTitle">
   <div class="dialog-head"><h2 id="pluginTitle">Kolloquiumstrainer · Text</h2><button id="closePlugin" class="ghost" aria-label="Schließen">×</button></div>
@@ -1040,6 +1052,7 @@ function initMain() {
   document.querySelectorAll('[data-rate]').forEach(el => el.addEventListener('click',() => rate(el.dataset.rate)));
   document.querySelectorAll('.undo-button').forEach(el => el.addEventListener('click',undo));
   $('openOverview').addEventListener('click',openOverview);
+  $('openGuide').addEventListener('click',() => $('guideDialog').showModal());
   $('openPlugin').addEventListener('click',() => $('pluginDialog').showModal());
   $('closePlugin').addEventListener('click',() => $('pluginDialog').close());
   $('platformChatgpt').addEventListener('click',() => selectPluginPlatform('chatgpt'));
